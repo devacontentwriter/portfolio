@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Deva Sangeetha | SEO & Content Writer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #0a1628;
+      --ink-deep: #060e1a;
+      --ink-mid: #142240;
+      --ink-light: #1e3360;
+      --ink-pale: #2a4880;
+      --accent: #4a90d9;
+      --accent-bright: #6fb3f5;
+      --accent-glow: #3a7bc8;
+      --white: #ffffff;
+      --white-mute: #e8eef8;
+      --white-soft: #c8d6ee;
+      --gold: #c9a84c;
+      --gold-light: #f0d080;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans',sans-serif;background:var(--ink-deep);color:var(--white);overflow-x:hidden;cursor:none;}
+
+    /* Cursor */
+    #cursor-dot{position:fixed;top:0;left:0;z-index:9999;width:8px;height:8px;background:var(--accent-bright);border-radius:50%;pointer-events:none;transition:transform 0.1s;}
+    #cursor-ring{position:fixed;top:0;left:0;z-index:9998;width:32px;height:32px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;transition:transform 0.25s ease,width 0.3s,height 0.3s;transform:translate(-50%,-50%);}
+
+    body::before{content:'';position:fixed;inset:0;z-index:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;}
+
+    /* Nav */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 4rem;backdrop-filter:blur(18px);background:rgba(6,14,26,0.85);border-bottom:1px solid rgba(74,144,217,0.12);}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;letter-spacing:0.04em;color:var(--white);}
+    .nav-logo span{color:var(--accent);}
+    .nav-links{display:flex;gap:2rem;list-style:none;}
+    .nav-links a{font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;color:var(--white-soft);position:relative;transition:color 0.3s;}
+    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent-bright);transition:width 0.3s;}
+    .nav-links a:hover{color:var(--accent-bright);}
+    .nav-links a:hover::after{width:100%;}
+
+    /* Hero */
+    #home{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;overflow:hidden;padding:0 4rem;padding-top:5rem;}
+    .hero-bg-lines{position:absolute;inset:0;z-index:0;background:repeating-linear-gradient(90deg,rgba(74,144,217,0.04) 0,rgba(74,144,217,0.04) 1px,transparent 1px,transparent 80px),repeating-linear-gradient(0deg,rgba(74,144,217,0.04) 0,rgba(74,144,217,0.04) 1px,transparent 1px,transparent 80px);}
+    .hero-orb{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;}
+    .orb-1{width:600px;height:600px;background:rgba(42,72,128,0.35);top:-100px;right:-100px;}
+    .orb-2{width:400px;height:400px;background:rgba(74,144,217,0.12);bottom:50px;left:-80px;}
+    .hero-left{position:relative;z-index:2;}
+    .hero-tag{display:inline-flex;align-items:center;gap:0.6rem;font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(74,144,217,0.3);padding:0.4rem 1rem;border-radius:2rem;margin-bottom:1.6rem;animation:fadeUp 0.8s ease both;}
+    .hero-tag::before{content:'●';font-size:0.5rem;animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+    .hero-name{font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:900;line-height:1.05;animation:fadeUp 0.8s 0.15s ease both;}
+    .hero-name em{font-style:italic;color:var(--accent-bright);display:block;}
+    .hero-role{font-family:'Space Mono',monospace;font-size:0.85rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--white-soft);margin:1.2rem 0 2rem;animation:fadeUp 0.8s 0.3s ease both;}
+    .hero-desc{font-size:1rem;color:var(--white-soft);line-height:1.8;max-width:480px;animation:fadeUp 0.8s 0.45s ease both;}
+    .hero-cta{display:flex;gap:1.2rem;margin-top:2.5rem;animation:fadeUp 0.8s 0.6s ease both;}
+    .btn-primary{padding:0.85rem 2.2rem;background:linear-gradient(135deg,var(--accent),var(--accent-glow));color:var(--white);border:none;border-radius:0.4rem;font-family:'Space Mono',monospace;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;cursor:none;transition:transform 0.3s,box-shadow 0.3s;box-shadow:0 0 30px rgba(74,144,217,0.3);}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 0 50px rgba(74,144,217,0.5);}
+    .btn-outline{padding:0.85rem 2.2rem;background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.25);border-radius:0.4rem;font-family:'Space Mono',monospace;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;cursor:none;transition:border-color 0.3s,background 0.3s;}
+    .btn-outline:hover{border-color:var(--accent);background:rgba(74,144,217,0.08);}
+    .hero-stats{display:flex;gap:3rem;margin-top:3rem;animation:fadeUp 0.8s 0.75s ease both;}
+    .stat-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--accent-bright);}
+    .stat-label{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--white-soft);margin-top:0.2rem;}
+    .hero-right{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;}
+    .hero-image-frame{position:relative;width:380px;height:460px;animation:fadeUp 0.8s 0.3s ease both;}
+    .hero-image-frame::before{content:'';position:absolute;inset:-2px;border-radius:2rem;background:linear-gradient(135deg,var(--accent),transparent,var(--ink-light));z-index:-1;}
+    .hero-image-frame::after{content:'';position:absolute;width:100%;height:100%;top:16px;left:16px;border:1px solid rgba(74,144,217,0.3);border-radius:2rem;z-index:-2;}
+    .hero-img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:2rem;}
+    .floating-badge{position:absolute;background:var(--ink-deep);border:1px solid rgba(74,144,217,0.3);border-radius:1rem;padding:0.8rem 1.2rem;backdrop-filter:blur(10px);}
+    .badge-top{top:30px;left:-40px;animation:float 4s ease-in-out infinite;}
+    .badge-bottom{bottom:30px;right:-40px;animation:float 4s 2s ease-in-out infinite;}
+    .badge-icon{font-size:1.4rem;}
+    .badge-text{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.08em;color:var(--accent-bright);margin-top:0.2rem;}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+    /* Section Common */
+    section{padding:6rem 4rem;position:relative;}
+    .section-label{font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem;display:block;}
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:900;line-height:1.15;color:var(--white);}
+    .section-title span{color:var(--accent-bright);font-style:italic;}
+    .divider{width:60px;height:2px;background:linear-gradient(90deg,var(--accent),transparent);margin:1.5rem 0 3rem;}
+
+    /* About */
+    #about{background:linear-gradient(180deg,var(--ink-deep) 0%,var(--ink) 100%);}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;max-width:1200px;margin:0 auto;}
+    .about-text p{font-size:1rem;color:var(--white-soft);line-height:1.9;margin-bottom:1.2rem;}
+    .about-text p strong{color:var(--accent-bright);font-weight:500;}
+    .what-i-do{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;}
+    .do-item{display:flex;align-items:flex-start;gap:0.8rem;font-size:0.88rem;color:var(--white-soft);line-height:1.5;}
+    .do-item::before{content:'→';color:var(--accent);font-family:'Space Mono',monospace;font-size:0.85rem;flex-shrink:0;margin-top:0.05rem;}
+    .about-visual{position:relative;}
+    .about-card{background:rgba(20,34,64,0.8);border:1px solid rgba(74,144,217,0.15);border-radius:1.5rem;padding:2.5rem;backdrop-filter:blur(10px);position:relative;overflow:hidden;}
+    .about-card::before{content:'"';position:absolute;top:-10px;left:20px;font-family:'Playfair Display',serif;font-size:8rem;font-weight:900;color:rgba(74,144,217,0.08);line-height:1;}
+    .about-card blockquote{font-family:'Playfair Display',serif;font-size:1.2rem;font-style:italic;color:var(--white-mute);line-height:1.7;position:relative;z-index:1;}
+    .edu-cards{display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem;}
+    .edu-card{background:rgba(10,22,40,0.6);border:1px solid rgba(74,144,217,0.1);border-left:3px solid var(--accent);border-radius:0.6rem;padding:1.2rem 1.5rem;}
+    .edu-degree{font-family:'Playfair Display',serif;font-weight:700;font-size:0.95rem;color:var(--white);}
+    .edu-school{font-size:0.8rem;color:var(--white-soft);margin-top:0.3rem;}
+    .edu-meta{display:flex;gap:1rem;margin-top:0.5rem;font-family:'Space Mono',monospace;font-size:0.68rem;color:var(--accent);letter-spacing:0.05em;}
+
+    /* Content QA Banner */
+    .qa-banner{background:linear-gradient(135deg,rgba(74,144,217,0.08),rgba(42,72,128,0.15));border:1px solid rgba(74,144,217,0.2);border-radius:1rem;padding:1.5rem 2rem;margin-top:1.5rem;}
+    .qa-banner-title{font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem;}
+    .qa-steps{display:flex;gap:1rem;flex-wrap:wrap;}
+    .qa-step{font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--accent-bright);background:rgba(74,144,217,0.1);border:1px solid rgba(74,144,217,0.2);border-radius:1rem;padding:0.3rem 0.8rem;}
+
+    /* GSC Results */
+    #results{background:var(--ink);}
+    .results-intro{max-width:600px;margin-bottom:3rem;}
+    .results-intro p{font-size:1rem;color:var(--white-soft);line-height:1.8;}
+    .gsc-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:1100px;margin:0 auto;}
+    .gsc-card{background:linear-gradient(135deg,rgba(20,34,64,0.9),rgba(10,22,40,0.9));border:1px solid rgba(74,144,217,0.15);border-radius:1.2rem;overflow:hidden;transition:transform 0.3s,border-color 0.3s;}
+    .gsc-card:hover{transform:translateY(-6px);border-color:rgba(74,144,217,0.4);}
+    .gsc-card-header{background:linear-gradient(135deg,var(--accent-glow),var(--ink-pale));padding:1.5rem 2rem;}
+    .gsc-card-header h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--white);}
+    .gsc-card-header p{font-family:'Space Mono',monospace;font-size:0.68rem;color:rgba(255,255,255,0.7);margin-top:0.4rem;letter-spacing:0.06em;}
+    .gsc-card-body{padding:1.8rem 2rem;}
+    .gsc-kpis{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+    .kpi{text-align:center;padding:1rem;background:rgba(74,144,217,0.06);border-radius:0.8rem;border:1px solid rgba(74,144,217,0.1);}
+    .kpi-num{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;color:var(--accent-bright);}
+    .kpi-label{font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--white-soft);margin-top:0.3rem;letter-spacing:0.06em;text-transform:uppercase;}
+    .gsc-note{font-size:0.82rem;color:var(--white-soft);line-height:1.7;margin-top:1.2rem;opacity:0.8;}
+
+    /* Services */
+    #services{background:var(--ink-deep);}
+    .services-header{text-align:center;margin-bottom:4rem;}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1200px;margin:0 auto;}
+    .service-card{background:linear-gradient(135deg,rgba(20,34,64,0.9),rgba(10,22,40,0.9));border:1px solid rgba(74,144,217,0.1);border-radius:1.2rem;padding:2.5rem 2rem;position:relative;overflow:hidden;transition:transform 0.4s,border-color 0.4s,box-shadow 0.4s;cursor:none;}
+    .service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity 0.4s;}
+    .service-card:hover{transform:translateY(-8px);border-color:rgba(74,144,217,0.35);box-shadow:0 20px 60px rgba(74,144,217,0.12);}
+    .service-card:hover::before{opacity:1;}
+    /* KM/Tech card gold accent */
+    .service-card.featured-card{border-color:rgba(201,168,76,0.3);}
+    .service-card.featured-card::before{background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+    .service-card.featured-card:hover{border-color:rgba(201,168,76,0.5);}
+    .service-number{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;color:rgba(74,144,217,0.4);margin-bottom:1.5rem;}
+    .service-icon{font-size:2.4rem;margin-bottom:1.2rem;display:block;}
+    .service-title{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--white);margin-bottom:0.8rem;}
+    .service-desc{font-size:0.875rem;color:var(--white-soft);line-height:1.7;}
+    .service-badge{display:inline-block;font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;color:var(--gold);background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);border-radius:1rem;padding:0.2rem 0.7rem;margin-top:0.8rem;text-transform:uppercase;}
+
+    /* Experience */
+    #experience{background:linear-gradient(180deg,var(--ink-deep) 0%,var(--ink) 100%);}
+    .exp-layout{display:grid;grid-template-columns:300px 1fr;gap:4rem;max-width:1100px;margin:0 auto;}
+    .exp-tabs{display:flex;flex-direction:column;gap:0.5rem;}
+    .exp-tab{padding:1rem 1.5rem;border:1px solid rgba(74,144,217,0.1);border-radius:0.6rem;cursor:none;transition:all 0.3s;background:transparent;text-align:left;}
+    .exp-tab:hover,.exp-tab.active{background:rgba(74,144,217,0.1);border-color:var(--accent);}
+    .exp-tab.active{border-left:3px solid var(--accent);}
+    .tab-company{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white);}
+    .tab-period{font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--accent);margin-top:0.3rem;}
+    .tab-type{font-family:'Space Mono',monospace;font-size:0.6rem;color:rgba(74,144,217,0.55);margin-top:0.2rem;letter-spacing:0.06em;}
+    .exp-content{display:none;}
+    .exp-content.active{display:block;animation:fadeUp 0.4s ease;}
+    .exp-role{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--white);margin-bottom:0.4rem;}
+    .exp-company{font-family:'Space Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;color:var(--accent);text-transform:uppercase;margin-bottom:0.5rem;}
+    .exp-period-badge{display:inline-block;background:rgba(74,144,217,0.15);border:1px solid rgba(74,144,217,0.3);border-radius:1rem;padding:0.3rem 0.9rem;font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--accent-bright);letter-spacing:0.06em;margin-bottom:1.5rem;}
+    .exp-bullets{list-style:none;display:flex;flex-direction:column;gap:1rem;}
+    .exp-bullets li{display:flex;align-items:flex-start;gap:1rem;font-size:0.92rem;color:var(--white-soft);line-height:1.7;}
+    .exp-bullets li::before{content:'▸';color:var(--accent);flex-shrink:0;margin-top:0.1rem;}
+    .client-chips{display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1.5rem;}
+    .client-chip{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.05em;color:var(--accent-bright);background:rgba(74,144,217,0.1);border:1px solid rgba(74,144,217,0.25);border-radius:1rem;padding:0.3rem 0.8rem;text-decoration:none;transition:all 0.2s;}
+    .client-chip:hover{background:rgba(74,144,217,0.2);border-color:var(--accent-bright);}
+
+    /* Portfolio */
+    #portfolio{background:var(--ink-deep);}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1200px;margin:0 auto;}
+    .port-card{background:linear-gradient(135deg,rgba(20,34,64,0.9),rgba(10,22,40,0.9));border:1px solid rgba(74,144,217,0.1);border-radius:1.2rem;overflow:hidden;transition:transform 0.4s,border-color 0.4s,box-shadow 0.4s;cursor:none;display:flex;flex-direction:column;}
+    .port-card:hover{transform:translateY(-8px);border-color:rgba(74,144,217,0.4);box-shadow:0 20px 60px rgba(74,144,217,0.12);}
+    .port-card.km-card{border-color:rgba(201,168,76,0.2);}
+    .port-card.km-card:hover{border-color:rgba(201,168,76,0.4);}
+    .port-card-top{padding:1.8rem 1.8rem 1.2rem;background:linear-gradient(135deg,rgba(42,72,128,0.5),rgba(20,34,64,0.5));border-bottom:1px solid rgba(74,144,217,0.1);}
+    .port-niche{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:0.6rem;}
+    .port-niche.gold{color:var(--gold);}
+    .port-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--white);line-height:1.4;}
+    .port-card-body{padding:1.4rem 1.8rem;flex:1;}
+    .port-card-body p{font-size:0.85rem;color:var(--white-soft);line-height:1.75;margin-bottom:1rem;}
+    .port-metrics{display:flex;gap:1rem;flex-wrap:wrap;}
+    .port-metric{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--accent-bright);letter-spacing:0.05em;}
+    .port-card-footer{padding:1rem 1.8rem;border-top:1px solid rgba(74,144,217,0.08);}
+    .port-card-footer a{font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.08em;color:var(--accent);text-decoration:none;text-transform:uppercase;transition:color 0.2s;}
+    .port-card-footer a:hover{color:var(--accent-bright);}
+
+    /* Skills */
+    #skills{background:var(--ink);}
+    .skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;max-width:1100px;margin:0 auto;}
+    .skills-group-title{font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;}
+    .skill-tags{display:flex;flex-wrap:wrap;gap:0.7rem;}
+    .skill-tag{padding:0.55rem 1.1rem;background:rgba(74,144,217,0.08);border:1px solid rgba(74,144,217,0.2);border-radius:2rem;font-family:'DM Sans',sans-serif;font-size:0.82rem;color:var(--white-mute);transition:all 0.3s;cursor:none;}
+    .skill-tag:hover{background:rgba(74,144,217,0.2);border-color:var(--accent-bright);color:var(--white);transform:translateY(-2px);}
+    .skill-tag.gold-tag{background:rgba(201,168,76,0.08);border-color:rgba(201,168,76,0.25);color:var(--gold-light);}
+    .skill-tag.gold-tag:hover{background:rgba(201,168,76,0.18);border-color:var(--gold);}
+    .tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.8rem;}
+    .tool-item{background:rgba(14,26,48,0.8);border:1px solid rgba(74,144,217,0.1);border-radius:0.6rem;padding:1rem;text-align:center;font-size:0.82rem;color:var(--white-soft);transition:all 0.3s;cursor:none;}
+    .tool-item:hover{border-color:rgba(74,144,217,0.4);color:var(--white);transform:translateY(-2px);background:rgba(74,144,217,0.08);}
+    .tool-icon{font-size:1.4rem;margin-bottom:0.4rem;display:block;}
+
+    /* KM Sample Section */
+    #km-sample{background:linear-gradient(180deg,var(--ink) 0%,var(--ink-deep) 100%);}
+    .km-doc{background:rgba(20,34,64,0.6);border:1px solid rgba(201,168,76,0.2);border-radius:1.2rem;max-width:800px;overflow:hidden;}
+    .km-doc-header{background:linear-gradient(135deg,rgba(42,72,128,0.8),rgba(20,34,64,0.9));padding:1.5rem 2rem;border-bottom:1px solid rgba(201,168,76,0.2);}
+    .km-doc-tag{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;}
+    .km-doc-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--white);}
+    .km-doc-meta{display:flex;gap:1.5rem;margin-top:0.8rem;}
+    .km-meta-item{font-family:'Space Mono',monospace;font-size:0.65rem;color:rgba(255,255,255,0.5);letter-spacing:0.05em;}
+    .km-doc-body{padding:2rem;}
+    .km-section{margin-bottom:1.8rem;}
+    .km-section-label{font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);border-left:3px solid var(--accent);padding-left:0.8rem;margin-bottom:0.8rem;}
+    .km-section-label.gold{color:var(--gold);border-left-color:var(--gold);}
+    .km-text{font-size:0.88rem;color:var(--white-soft);line-height:1.8;}
+    .km-steps{list-style:none;display:flex;flex-direction:column;gap:0.7rem;margin-top:0.5rem;}
+    .km-steps li{display:flex;align-items:flex-start;gap:1rem;font-size:0.88rem;color:var(--white-soft);line-height:1.6;}
+    .step-num{font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--accent-bright);background:rgba(74,144,217,0.12);border:1px solid rgba(74,144,217,0.25);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:0.1rem;}
+    .km-note{background:rgba(74,144,217,0.06);border:1px solid rgba(74,144,217,0.15);border-radius:0.6rem;padding:1rem 1.2rem;margin-top:1rem;}
+    .km-note-label{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem;}
+    .km-note-text{font-size:0.82rem;color:var(--white-soft);line-height:1.7;}
+    .km-decision-tree{margin-top:1rem;}
+    .dt-row{display:flex;align-items:flex-start;gap:0.8rem;margin-bottom:0.6rem;}
+    .dt-if{font-family:'Space Mono',monospace;font-size:0.68rem;color:var(--gold);min-width:28px;margin-top:0.15rem;}
+    .dt-then{font-size:0.85rem;color:var(--white-soft);line-height:1.5;}
+
+    /* Contact */
+    #contact{background:linear-gradient(180deg,var(--ink-deep) 0%,var(--ink) 100%);text-align:center;}
+    .contact-inner{max-width:700px;margin:0 auto;}
+    .contact-desc{font-size:1.05rem;color:var(--white-soft);line-height:1.8;margin-bottom:3rem;}
+    .contact-links{display:flex;flex-direction:column;gap:1rem;align-items:center;margin-bottom:3rem;}
+    .contact-item{display:flex;align-items:center;gap:1rem;padding:1.2rem 2rem;background:rgba(20,34,64,0.6);border:1px solid rgba(74,144,217,0.15);border-radius:0.8rem;width:100%;max-width:480px;text-decoration:none;color:var(--white);transition:all 0.3s;cursor:none;}
+    .contact-item:hover{border-color:var(--accent);background:rgba(74,144,217,0.08);transform:translateX(6px);}
+    .contact-icon{font-size:1.4rem;flex-shrink:0;}
+    .contact-info-item{text-align:left;}
+    .contact-label{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);}
+    .contact-value{font-size:0.9rem;color:var(--white-mute);margin-top:0.2rem;}
+
+    /* Footer */
+    footer{background:var(--ink-deep);border-top:1px solid rgba(74,144,217,0.1);padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;}
+    .footer-text{font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.08em;color:rgba(255,255,255,0.3);}
+    .footer-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:var(--white);}
+    .footer-logo span{color:var(--accent);}
+    .scroll-line{position:fixed;top:0;left:0;height:3px;z-index:200;background:linear-gradient(90deg,var(--accent-glow),var(--accent-bright));width:0%;transition:width 0.1s;}
+
+    /* Responsive */
+    @media(max-width:900px){
+      nav{padding:1.2rem 2rem;}
+      .nav-links{display:none;}
+      #home{grid-template-columns:1fr;padding:2rem;padding-top:6rem;text-align:center;}
+      .hero-right{display:none;}
+      .hero-cta{justify-content:center;}
+      .hero-stats{justify-content:center;}
+      section{padding:4rem 2rem;}
+      .about-grid,.skills-layout,.gsc-grid{grid-template-columns:1fr;}
+      .services-grid,.portfolio-grid{grid-template-columns:1fr;}
+      .exp-layout{grid-template-columns:1fr;}
+      footer{flex-direction:column;gap:1rem;text-align:center;}
+    }
+  </style>
+</head>
+<body>
+
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+<div class="scroll-line" id="scrollLine"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">DS<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#km-sample">KM Sample</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-orb orb-1"></div>
+  <div class="hero-orb orb-2"></div>
+  <div class="hero-left">
+    <div class="hero-tag">Available for Freelance &amp; Full-Time</div>
+    <h1 class="hero-name">Deva <em>Sangeetha</em></h1>
+    <p class="hero-role">SEO Content Writer · Knowledge Management · Chennai</p>
+    <p class="hero-desc">Transforming ideas into <strong style="color:var(--accent-bright)">SEO-optimized content that ranks</strong> — blogs, web copy, instructional articles, KM documentation, and ad content that drives real organic growth.</p>
+    <div class="hero-cta">
+      <a href="#portfolio" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Let's Collaborate</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">40.1K</div><div class="stat-label">GSC Impressions</div></div>
+      <div><div class="stat-num">7%</div><div class="stat-label">Avg. CTR</div></div>
+      <div><div class="stat-num">8+</div><div class="stat-label">Clients Served</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-frame">
+      <img class="hero-img" src="data:image/png;base64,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" alt="Deva Sangeetha — SEO Content Writer"/>
+      <div class="floating-badge badge-top">
+        <div class="badge-icon">✍️</div>
+        <div class="badge-text">SEO Writer</div>
+      </div>
+      <div class="floating-badge badge-bottom">
+        <div class="badge-icon">📈</div>
+        <div class="badge-text">GSC Verified</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <span class="section-label">// About Me</span>
+      <h2 class="section-title">Words That <span>Rank & Convert</span></h2>
+      <div class="divider"></div>
+      <p>I'm <strong>Deva Sangeetha</strong>, an SEO Content Writer &amp; Instructional Content Specialist with <strong>1.5+ years of experience</strong> crafting content that climbs search rankings and connects with real readers. Based in Chennai, I work with brands across Ayurvedic wellness, interior design, construction, logistics, education, and digital marketing.</p>
+      <p>My content is always <strong>E-E-A-T compliant</strong>, keyword-targeted, and built to perform. I adapt my writing style to match client tone — whether <strong>instructional, conversational, or technical</strong> — and maintain a consistent content governance process across every deliverable.</p>
+      <p>I also specialise in <strong>structured instructional writing</strong>: step-based guides, troubleshooting articles, decision trees, and documentation aligned to knowledge management standards.</p>
+      <div class="what-i-do">
+        <div class="do-item">SEO Blog Articles</div>
+        <div class="do-item">Website Copy</div>
+        <div class="do-item">Instructional Articles</div>
+        <div class="do-item">Troubleshooting Docs</div>
+        <div class="do-item">Decision Trees</div>
+        <div class="do-item">Guest Posts &amp; Backlinks</div>
+        <div class="do-item">Ad Copy &amp; Scripts</div>
+        <div class="do-item">On-Page SEO</div>
+      </div>
+      <div class="qa-banner">
+        <div class="qa-banner-title">Content Quality Process</div>
+        <div class="qa-steps">
+          <span class="qa-step">Style Guide</span>
+          <span class="qa-step">Grammarly Check</span>
+          <span class="qa-step">Hemingway Readability</span>
+          <span class="qa-step">ZeroGPT AI Score</span>
+          <span class="qa-step">RankMath SEO</span>
+          <span class="qa-step">Tone Alignment</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="about-card">
+        <blockquote>Content that ranks, reads well, and actually converts — that's the only kind worth writing. Whether it's an SEO blog or a step-by-step troubleshooting guide, I build content that serves both the reader and the algorithm.</blockquote>
+      </div>
+      <div class="edu-cards" style="margin-top:1.5rem">
+        <div class="edu-card">
+          <div class="edu-degree">MBA – HR &amp; Marketing</div>
+          <div class="edu-school">SCAD College of Engineering &amp; Technology, Tirunelveli</div>
+          <div class="edu-meta"><span>2023–2025</span><span>CGPA: 7.94</span></div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">B.Com – General</div>
+          <div class="edu-school">Holy Cross Home Science College, Thoothukudi</div>
+          <div class="edu-meta"><span>2020–2023</span><span>CGPA: 7.78</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GSC RESULTS -->
+<section id="results">
+  <span class="section-label">// Proof of Performance</span>
+  <h2 class="section-title">GSC <span>Results</span></h2>
+  <div class="divider"></div>
+  <div class="results-intro"><p>Real Google Search Console data from client work — not estimates. These numbers reflect consistent weekly SEO blog publishing, on-page optimization, and keyword-targeted content strategy.</p></div>
+  <div class="gsc-grid">
+    <div class="gsc-card">
+      <div class="gsc-card-header"><h3>tirupurtaxi.in — 9-Month Performance</h3><p>DEC 2024 – SEP 2025 · GSC VERIFIED · FULL CAMPAIGN</p></div>
+      <div class="gsc-card-body">
+        <div class="gsc-kpis">
+          <div class="kpi"><div class="kpi-num">2.79K</div><div class="kpi-label">Total Clicks</div></div>
+          <div class="kpi"><div class="kpi-num">40.1K</div><div class="kpi-label">Impressions</div></div>
+          <div class="kpi"><div class="kpi-num">7%</div><div class="kpi-label">Avg. CTR</div></div>
+          <div class="kpi"><div class="kpi-num">7.3</div><div class="kpi-label">Avg. Position</div></div>
+        </div>
+        <p class="gsc-note">Weekly SEO blog content + on-page optimization compounded over 9 months. A 7% CTR is 3–4× the industry average for informational content.</p>
+      </div>
+    </div>
+    <div class="gsc-card">
+      <div class="gsc-card-header"><h3>tirupurtaxi.in — 3-Month Ramp-Up</h3><p>FEB 2025 – MAY 2025 · GSC VERIFIED · EARLY PHASE</p></div>
+      <div class="gsc-card-body">
+        <div class="gsc-kpis">
+          <div class="kpi"><div class="kpi-num">73</div><div class="kpi-label">Total Clicks</div></div>
+          <div class="kpi"><div class="kpi-num">3.22K</div><div class="kpi-label">Impressions</div></div>
+          <div class="kpi"><div class="kpi-num">2.3%</div><div class="kpi-label">Avg. CTR</div></div>
+          <div class="kpi"><div class="kpi-num">10</div><div class="kpi-label">Avg. Position</div></div>
+        </div>
+        <p class="gsc-note">Early-phase data showing growth trajectory from a new site. Comparing these two periods shows exactly how content strategy compounds over time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <span class="section-label">// What I Offer</span>
+    <h2 class="section-title">My <span>Services</span></h2>
+    <div class="divider" style="margin-left:auto;margin-right:auto;background:linear-gradient(90deg,transparent,var(--accent),transparent)"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-number">01</div>
+      <span class="service-icon">📝</span>
+      <h3 class="service-title">SEO Blog Writing</h3>
+      <p class="service-desc">Keyword-targeted, E-E-A-T compliant blog articles with structured headings, internal linking, and readability optimization that rank and engage readers.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-number">02</div>
+      <span class="service-icon">🌐</span>
+      <h3 class="service-title">Website Content &amp; On-Page SEO</h3>
+      <p class="service-desc">Full website page content with meta tags, heading hierarchy, keyword placement, and WordPress implementation — everything needed to get pages ranking.</p>
+    </div>
+    <div class="service-card featured-card">
+      <div class="service-number">03</div>
+      <span class="service-icon">🗂️</span>
+      <h3 class="service-title">Instructional &amp; KM Content</h3>
+      <p class="service-desc">Step-based troubleshooting articles, decision trees, and structured knowledge base content — written to align with client tone of voice (instructional or conversational).</p>
+      <span class="service-badge">KM Ready</span>
+    </div>
+    <div class="service-card">
+      <div class="service-number">04</div>
+      <span class="service-icon">🔗</span>
+      <h3 class="service-title">Guest Posts &amp; Backlink Content</h3>
+      <p class="service-desc">High-quality off-page blog content designed for guest posting and backlink acquisition — building domain authority for your website over time.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-number">05</div>
+      <span class="service-icon">📣</span>
+      <h3 class="service-title">Ad Copy &amp; Scripts</h3>
+      <p class="service-desc">Google Ads copy, keyword research, and promotional scripts that grab attention, communicate value, and drive campaign performance.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-number">06</div>
+      <span class="service-icon">🌿</span>
+      <h3 class="service-title">Ayurvedic &amp; Wellness Content</h3>
+      <p class="service-desc">Specialized long-form wellness blog content — humanized, low AI detection score, rooted in Ayurvedic knowledge with strong E-E-A-T signals and SEO structure.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KM SAMPLE SECTION -->
+<section id="km-sample">
+  <span class="section-label">// Instructional Writing Sample</span>
+  <h2 class="section-title">Knowledge Management <span>Article Sample</span></h2>
+  <div class="divider"></div>
+  <p style="font-size:1rem;color:var(--white-soft);line-height:1.8;max-width:600px;margin-bottom:3rem;">A sample troubleshooting article demonstrating structured instructional writing — step-based format, decision tree logic, and consistent tone alignment as used in knowledge base documentation.</p>
+  <div class="km-doc">
+    <div class="km-doc-header">
+      <div class="km-doc-tag">Troubleshooting Article · DITA-Aligned Format</div>
+      <div class="km-doc-title">How to Troubleshoot a Website That Won't Load</div>
+      <div class="km-doc-meta">
+        <span class="km-meta-item">CATEGORY: Web / Connectivity</span>
+        <span class="km-meta-item">AUDIENCE: End User</span>
+        <span class="km-meta-item">TONE: Instructional</span>
+        <span class="km-meta-item">AUTHOR: Deva Sangeetha</span>
+      </div>
+    </div>
+    <div class="km-doc-body">
+      <div class="km-section">
+        <div class="km-section-label">Problem</div>
+        <div class="km-text">The website does not load, displays a blank page, or shows an error message such as "ERR_CONNECTION_REFUSED" or "This site can't be reached."</div>
+      </div>
+      <div class="km-section">
+        <div class="km-section-label">Possible Causes</div>
+        <div class="km-text">This issue can occur due to an unstable internet connection, browser cache or cookies conflicts, server downtime, or firewall/DNS settings blocking the site.</div>
+      </div>
+      <div class="km-section">
+        <div class="km-section-label">Resolution Steps</div>
+        <ol class="km-steps">
+          <li><span class="step-num">1</span>Check your internet connection. Open another website (e.g. google.com) to confirm your connection is active.</li>
+          <li><span class="step-num">2</span>Refresh the page. Press Ctrl + F5 (Windows) or Cmd + Shift + R (Mac) to force a full reload and clear any cached version.</li>
+          <li><span class="step-num">3</span>Clear your browser cache. Go to Settings → Privacy → Clear browsing data. Select "Cached images and files" and "Cookies," then click Clear Data.</li>
+          <li><span class="step-num">4</span>Try a different browser. Open the site in Chrome, Firefox, or Edge to rule out a browser-specific issue.</li>
+          <li><span class="step-num">5</span>Disable VPN or firewall temporarily. If you use a VPN or security software, disable it briefly and reload the page.</li>
+          <li><span class="step-num">6</span>Flush DNS cache. On Windows, open Command Prompt and type: <code style="background:rgba(74,144,217,0.1);padding:0.1rem 0.4rem;border-radius:0.3rem;font-family:'Space Mono',monospace;font-size:0.8rem;">ipconfig /flushdns</code> then press Enter.</li>
+          <li><span class="step-num">7</span>Check if the site is down globally. Use a tool like downforeveryoneorjustme.com to check server status.</li>
+        </ol>
+      </div>
+      <div class="km-section">
+        <div class="km-section-label gold">Decision Tree — Still Not Loading?</div>
+        <div class="km-decision-tree">
+          <div class="dt-row"><span class="dt-if">IF</span><span class="dt-then">Other websites load fine → The issue is specific to this website. Contact the site owner or check for server outage.</span></div>
+          <div class="dt-row"><span class="dt-if">IF</span><span class="dt-then">No websites load → Your internet connection is the issue. Restart your router or contact your ISP.</span></div>
+          <div class="dt-row"><span class="dt-if">IF</span><span class="dt-then">Site loads in a different browser → Clear cache and cookies in your primary browser, or reinstall it.</span></div>
+          <div class="dt-row"><span class="dt-if">IF</span><span class="dt-then">Site loads after disabling VPN → Add the website to your VPN's allowlist or adjust firewall rules.</span></div>
+        </div>
+      </div>
+      <div class="km-note">
+        <div class="km-note-label">Note for Support Team</div>
+        <div class="km-note-text">If the user has completed all steps and the issue persists, escalate to Level 2 with details of the error message, browser version, OS, and network type (home/office/mobile data).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <span class="section-label">// Career Journey</span>
+  <h2 class="section-title">Work <span>Experience</span></h2>
+  <div class="divider"></div>
+  <div class="exp-layout">
+    <div class="exp-tabs">
+      <button class="exp-tab active" onclick="showExp(0,this)">
+        <div class="tab-company">G2G Technologies</div>
+        <div class="tab-period">Oct 2024 – Oct 2025</div>
+        <div class="tab-type">SEO Content Writer</div>
+      </button>
+      <button class="exp-tab" onclick="showExp(1,this)">
+        <div class="tab-company">Venus Interior</div>
+        <div class="tab-period">Oct 2025 – Mar 2026</div>
+        <div class="tab-type">SEO Content Writer</div>
+      </button>
+      <button class="exp-tab" onclick="showExp(2,this)">
+        <div class="tab-company">Surul Chettinad</div>
+        <div class="tab-period">Feb 2026 – Present</div>
+        <div class="tab-type">Freelance · Blog Writer</div>
+      </button>
+      <button class="exp-tab" onclick="showExp(3,this)">
+        <div class="tab-company">Digivaar Tech</div>
+        <div class="tab-period">2025 – Present</div>
+        <div class="tab-type">Freelance · SEO Writer</div>
+      </button>
+    </div>
+    <div>
+      <div class="exp-content active" id="exp-0">
+        <div class="exp-role">SEO Content Writer</div>
+        <div class="exp-company">G2G Technologies</div>
+        <div class="exp-period-badge">Oct 2024 – Oct 2025</div>
+        <ul class="exp-bullets">
+          <li>Wrote and optimized website content, SEO blogs, social media posts, and guest post content for multiple client websites across diverse industries.</li>
+          <li>Managed on-page SEO via WordPress — meta tags, heading structure, internal linking, and keyword-targeted content optimization for all client pages.</li>
+          <li>Built off-page SEO authority through strategic backlink blog writing and guest posting campaigns.</li>
+          <li>Produced weekly blog content for tirupurtaxi.in achieving 40.1K GSC impressions, 7% CTR, and average position 7.3 over 9 months.</li>
+          <li>Delivered complete website content and on-page SEO for godrejkitchndecor.com covering all product and category pages.</li>
+          <li>Wrote website content, on-page SEO, and weekly blog content for adrconstructions.com with backlink building strategy.</li>
+          <li>Created website content and on-page SEO for csijac.edu.in (education niche).</li>
+          <li>Produced Google Ads copy, keyword research content, and backlink blogs for g2gtechnologies.com.</li>
+          <li>Maintained a structured content QA process: style consistency checks, Grammarly proofreading, Hemingway readability scoring, and ZeroGPT AI detection review before every publication.</li>
+        </ul>
+        <div class="client-chips">
+          <a href="https://tirupurtaxi.in/" target="_blank" class="client-chip">tirupurtaxi.in ↗</a>
+          <a href="https://godrejkitchndecor.com/" target="_blank" class="client-chip">godrejkitchndecor.com ↗</a>
+          <a href="https://adrconstructions.com/" target="_blank" class="client-chip">adrconstructions.com ↗</a>
+          <a href="http://csijac.edu.in/" target="_blank" class="client-chip">csijac.edu.in ↗</a>
+          <a href="https://g2gtechnologies.com/" target="_blank" class="client-chip">g2gtechnologies.com ↗</a>
+        </div>
+      </div>
+      <div class="exp-content" id="exp-1">
+        <div class="exp-role">SEO Content Writer</div>
+        <div class="exp-company">Venus Interior · Chennai</div>
+        <div class="exp-period-badge">Oct 2025 – Mar 2026</div>
+        <ul class="exp-bullets">
+          <li>Created SEO-focused page content and implemented on-page optimization for Venus Interior's website via WordPress.</li>
+          <li>Wrote website content and blog articles for Benchmark Educations LLP covering AI-integrated digital marketing course pages — adapting tone for an educational audience.</li>
+          <li>Developed ad scripts and content for interior design advertising campaigns aligned with brand tone and positioning.</li>
+          <li>Applied a consistent style guide across all deliverables to ensure content taxonomy, tone, and formatting remained uniform across brand touchpoints.</li>
+          <li>Maintained content quality standards using Grammarly, Hemingway, ZeroGPT, and RankMath SEO throughout all deliverables.</li>
+        </ul>
+      </div>
+      <div class="exp-content" id="exp-2">
+        <div class="exp-role">Freelance Blog Content Writer</div>
+        <div class="exp-company">Surul Chettinad · Remote</div>
+        <div class="exp-period-badge">Feb 2026 – Present · Ongoing</div>
+        <ul class="exp-bullets">
+          <li>Writing Ayurvedic wellness and product-focused blog content for surulchettinad.com/blogs/news/ on an ongoing monthly basis (2+ months active).</li>
+          <li>Crafting E-E-A-T compliant, humanized content with consistently low AI detection scores across ZeroGPT, Grammarly, and Hemingway.</li>
+          <li>Covering Chettinad Ayurvedic haircare and skincare products — Bringadi oil, herbal hair wash powder, Bhringraj oil, Kumkumadi Thailam, and more.</li>
+          <li>Applying keyword research via Ahrefs and Google Search Console to target high-intent wellness search queries for each blog article.</li>
+          <li>Maintaining strict content structure: precise word counts, readability targets, keyword placement, FAQ sections, and comparison tables per article brief.</li>
+        </ul>
+        <div class="client-chips">
+          <a href="https://www.surulchettinad.com/blogs/news/" target="_blank" class="client-chip">surulchettinad.com/blogs ↗</a>
+        </div>
+      </div>
+      <div class="exp-content" id="exp-3">
+        <div class="exp-role">Freelance SEO Content Writer</div>
+        <div class="exp-company">Digivaar Tech · Remote</div>
+        <div class="exp-period-badge">2025 – Present · Freelance</div>
+        <ul class="exp-bullets">
+          <li>Published long-form SEO blog articles on digital marketing topics for digivaartech.com — covering SEO vs Social Media Marketing 2026, eCommerce social media strategy, and business growth with SEO services.</li>
+          <li>Maintained editorial consistency, on-page SEO structure, and keyword optimization across all published blog content.</li>
+          <li>Also conducted an SEO audit of the Digivaar Tech homepage and created branded content for their digital marketing service pages.</li>
+        </ul>
+        <div class="client-chips">
+          <a href="https://digivaartech.com/blog/seo-vs-social-media-marketing-2026/" target="_blank" class="client-chip">SEO vs Social Media ↗</a>
+          <a href="https://digivaartech.com/blog/social-media-marketing-agency-india-ecommerce/" target="_blank" class="client-chip">eCommerce Blog ↗</a>
+          <a href="https://digivaartech.com/blog/how-to-grow-your-business-with-seo-marketing-services/" target="_blank" class="client-chip">SEO Growth Blog ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <span class="section-label">// Client Work</span>
+  <h2 class="section-title">Client <span>Portfolio</span></h2>
+  <div class="divider"></div>
+  <div class="portfolio-grid">
+    <div class="port-card">
+      <div class="port-card-top">
+        <div class="port-niche">Transport &amp; Logistics · SEO + Blog</div>
+        <div class="port-title">Tirupur Taxi — Full SEO Content Strategy</div>
+      </div>
+      <div class="port-card-body">
+        <p>Weekly SEO blog publishing, on-page optimization, and backlink content strategy over 9 months. GSC-verified results show compounding organic growth with a 7% CTR — 3× industry average.</p>
+        <div class="port-metrics">
+          <span class="port-metric">📊 40.1K Impressions</span>
+          <span class="port-metric">🖱 7% CTR</span>
+          <span class="port-metric">📍 Pos. 7.3</span>
+        </div>
+      </div>
+      <div class="port-card-footer"><a href="https://tirupurtaxi.in/" target="_blank">Visit Website →</a></div>
+    </div>
+    <div class="port-card">
+      <div class="port-card-top">
+        <div class="port-niche">Ayurvedic Wellness · Ongoing Blog</div>
+        <div class="port-title">Surul Chettinad — Ayurvedic Blog Content</div>
+      </div>
+      <div class="port-card-body">
+        <p>Ongoing monthly Ayurvedic wellness blog content for Surul Chettinad's Shopify blog. E-E-A-T compliant, humanized writing covering Bringadi oil, Bhringraj oil, Kumkumadi Thailam, and herbal haircare.</p>
+        <div class="port-metrics">
+          <span class="port-metric">✍ 2+ Months Active</span>
+          <span class="port-metric">🌿 Ayurvedic Niche</span>
+        </div>
+      </div>
+      <div class="port-card-footer"><a href="https://www.surulchettinad.com/blogs/news/" target="_blank">Visit Blog →</a></div>
+    </div>
+    <div class="port-card km-card">
+      <div class="port-card-top">
+        <div class="port-niche">Instructional · KM Sample Article</div>
+        <div class="port-title">Troubleshooting Article — Knowledge Base Format</div>
+      </div>
+      <div class="port-card-body">
+        <p>Sample KM article written in structured troubleshooting format — problem, causes, numbered resolution steps, decision tree logic, and escalation note. Demonstrates tone-of-voice adaptation (instructional) and content taxonomy principles.</p>
+        <div class="port-metrics">
+          <span class="port-metric" style="color:var()">📋 DITA-Aligned</span>
+          <span class="port-metric" style="color:var()">🌳 Decision Tree</span>
+        </div>
+      </div>
+      <div class="port-card-footer"><a href="#km-sample" style="color:var()">View Sample →</a></div>
+    </div>
+    <div class="port-card">
+      <div class="port-card-top">
+        <div class="port-niche">Kitchen Decor · Web Content + On-Page SEO</div>
+        <div class="port-title">Godrej Kitchen Decor — Website Content</div>
+      </div>
+      <div class="port-card-body">
+        <p>Full website page content writing with on-page SEO across all product and category pages. Keyword integration, meta optimization, and brand-aligned copy throughout the site.</p>
+        <div class="port-metrics">
+          <span class="port-metric">📄 All Pages</span>
+          <span class="port-metric">🔍 On-Page SEO</span>
+        </div>
+      </div>
+      <div class="port-card-footer"><a href="https://godrejkitchndecor.com/" target="_blank">Visit Website →</a></div>
+    </div>
+    <div class="port-card">
+      <div class="port-card-top">
+        <div class="port-niche">Construction · Web Content + Backlinks</div>
+        <div class="port-title">ADR Constructions — Content + Off-Page SEO</div>
+      </div>
+      <div class="port-card-body">
+        <p>Website content writing, full on-page SEO, backlink blog building, and weekly blog publishing for ADR Constructions — building search authority in the real estate construction niche.</p>
+        <div class="port-metrics">
+          <span class="port-metric">🔗 Backlink Blogs</span>
+          <span class="port-metric">📝 Weekly Content</span>
+        </div>
+      </div>
+      <div class="port-card-footer"><a href="https://adrconstructions.com/" target="_blank">Visit Website →</a></div>
+    </div>
+    <div class="port-card">
+      <div class="port-card-top">
+        <div class="port-niche">Digital Marketing · Long-Form Blogs</div>
+        <div class="port-title">Digivaar Tech — SEO Blog Articles</div>
+      </div>
+      <div class="port-card-body">
+        <p>Three published long-form SEO blogs on digital marketing topics — each keyword-optimized, structured for search intent, and built to rank in competitive SERPs.</p>
+        <div class="port-metrics">
+          <span class="port-metric">📰 3 Published</span>
+          <span class="port-metric">🎯 Digital Marketing</span>
+        </div>
+      </div>
+      <div class="port-card-footer"><a href="https://digivaartech.com/blog/" target="_blank">Read Blogs →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <span class="section-label">// Expertise</span>
+  <h2 class="section-title">Skills &amp; <span>Tools</span></h2>
+  <div class="divider"></div>
+  <div class="skills-layout">
+    <div>
+      <p class="skills-group-title">Core Content &amp; SEO Skills</p>
+      <div class="skill-tags">
+        <span class="skill-tag">SEO Content Writing</span>
+        <span class="skill-tag">On-Page SEO</span>
+        <span class="skill-tag">Off-Page SEO</span>
+        <span class="skill-tag">Keyword Research</span>
+        <span class="skill-tag">Backlink Blog Writing</span>
+        <span class="skill-tag">Guest Post Writing</span>
+        <span class="skill-tag">E-E-A-T Compliance</span>
+        <span class="skill-tag">Blog Writing</span>
+        <span class="skill-tag">Website Copywriting</span>
+        <span class="skill-tag">Ad Copywriting</span>
+        <span class="skill-tag">Social Media Content</span>
+        <span class="skill-tag">Script Writing</span>
+        <span class="skill-tag">WordPress CMS</span>
+        <span class="skill-tag">Meta Tag Optimization</span>
+        <span class="skill-tag">Instructional Writing</span>
+        <span class="skill-tag">Troubleshooting Articles</span>
+        <span class="skill-tag">Decision Trees</span>
+        <span class="skill-tag">Content Taxonomy</span>
+        <span class="skill-tag">Style Guide Development</span>
+        <span class="skill-tag">Tone-of-Voice Adaptation</span>
+        <span class="skill-tag">Content Governance</span>
+      </div>
+    </div>
+    <div>
+      <p class="skills-group-title">Tools &amp; Platforms</p>
+      <div class="tools-grid">
+        <div class="tool-item"><span class="tool-icon">🔷</span>WordPress</div>
+        <div class="tool-item"><span class="tool-icon">📊</span>GA4</div>
+        <div class="tool-item"><span class="tool-icon">🔍</span>Search Console</div>
+        <div class="tool-item"><span class="tool-icon">🗝️</span>Keyword Planner</div>
+        <div class="tool-item"><span class="tool-icon">📈</span>Ahrefs</div>
+        <div class="tool-item"><span class="tool-icon">🕷️</span>Screaming Frog</div>
+        <div class="tool-item"><span class="tool-icon">✅</span>Grammarly</div>
+        <div class="tool-item"><span class="tool-icon">📖</span>Hemingway</div>
+        <div class="tool-item"><span class="tool-icon">🤖</span>ZeroGPT</div>
+        <div class="tool-item"><span class="tool-icon">🏷️</span>RankMath SEO</div>
+        <div class="tool-item"><span class="tool-icon">🎨</span>Canva</div>
+        <div class="tool-item"><span class="tool-icon">🗂️</span>Structured Docs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <span class="section-label">// Get In Touch</span>
+    <h2 class="section-title">Let's <span>Collaborate</span></h2>
+    <div class="divider" style="margin:1.5rem auto 2.5rem"></div>
+    <p class="contact-desc">Looking for an SEO Content Writer or Knowledge Management Content Specialist who delivers content that actually performs? I'm open to freelance projects, full-time roles, and long-term content partnerships across any niche.</p>
+    <div class="contact-links">
+      <a href="mailto:devasangeetha15@gmail.com" class="contact-item">
+        <span class="contact-icon">📧</span>
+        <div class="contact-info-item">
+          <div class="contact-label">Email</div>
+          <div class="contact-value">devasangeetha15@gmail.com</div>
+        </div>
+      </a>
+      <a href="tel:+916383854232" class="contact-item">
+        <span class="contact-icon">📞</span>
+        <div class="contact-info-item">
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+91 6383854232</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/deva-sangeetha-ab709a28a/" target="_blank" class="contact-item">
+        <span class="contact-icon">💼</span>
+        <div class="contact-info-item">
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">linkedin.com/in/deva-sangeetha-ab709a28a</div>
+        </div>
+      </a>
+      <a href="#" class="contact-item">
+        <span class="contact-icon">📍</span>
+        <div class="contact-info-item">
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Chennai, Tamil Nadu, India</div>
+        </div>
+      </a>
+    </div>
+    <a href="mailto:devasangeetha15@gmail.com" class="btn-primary" style="display:inline-block">Send a Message →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-text">© 2026 Deva Sangeetha · All Rights Reserved</div>
+  <div class="footer-logo">DS<span>.</span></div>
+  <div class="footer-text">SEO &amp; KM Content Writer · Chennai</div>
+</footer>
+
+<script>
+  const dot=document.getElementById('cursor-dot');
+  const ring=document.getElementById('cursor-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{
+    mx=e.clientX;my=e.clientY;
+    dot.style.transform=`translate(${mx-4}px,${my-4}px)`;
+  });
+  (function animRing(){
+    rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+    ring.style.transform=`translate(${rx-16}px,${ry-16}px)`;
+    requestAnimationFrame(animRing);
+  })();
+  document.querySelectorAll('a,button,.service-card,.skill-tag,.tool-item,.port-card').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ring.style.width='48px';ring.style.height='48px';ring.style.borderColor='var(--accent-bright)';});
+    el.addEventListener('mouseleave',()=>{ring.style.width='32px';ring.style.height='32px';ring.style.borderColor='var(--accent)';});
+  });
+  const scrollLine=document.getElementById('scrollLine');
+  window.addEventListener('scroll',()=>{
+    const pct=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+    scrollLine.style.width=pct+'%';
+  });
+  function showExp(idx,btn){
+    document.querySelectorAll('.exp-content').forEach(c=>c.classList.remove('active'));
+    document.querySelectorAll('.exp-tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById('exp-'+idx).classList.add('active');
+    btn.classList.add('active');
+  }
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}
+    });
+  },{threshold:0.1});
+  document.querySelectorAll('.service-card,.edu-card,.exp-tab,.skill-tag,.tool-item,.contact-item,.port-card,.gsc-card,.kpi,.km-section').forEach(el=>{
+    el.style.opacity='0';el.style.transform='translateY(20px)';
+    el.style.transition='opacity 0.6s ease,transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
